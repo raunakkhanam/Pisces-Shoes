@@ -108,9 +108,9 @@ export default function WalletPage() {
               onClick={() => navigate(-1)}
               className="p-2 -ml-2 hover:bg-surface rounded-full transition-colors active:scale-95 cursor-pointer"
             >
-              <ChevronLeft className="w-5 h-5 text-[#02006c]" />
+              <ChevronLeft className="w-5 h-5 text-[#bb3501]" />
             </button>
-            <h1 className="text-[17px] font-bold text-[#02006c]">My Wallet</h1>
+            <h1 className="text-[17px] font-bold text-[#bb3501]">My Wallet</h1>
           </div>
           <div className="flex items-center gap-2">
             <button 
@@ -127,7 +127,7 @@ export default function WalletPage() {
       
       {loading ? (
         <div className="flex-grow flex flex-col items-center justify-center py-20 gap-2">
-          <div className="w-8 h-8 border-4 border-[#0B132B] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-[#d94601] border-t-transparent rounded-full animate-spin"></div>
           <span className="text-xs font-bold text-slate-400">Loading wallet details...</span>
         </div>
       ) : (
@@ -136,38 +136,38 @@ export default function WalletPage() {
             <div className="md:col-span-7 space-y-5 flex flex-col">
           
           {/* Unified Wallet Balance Card */}
-          <div className="bg-gradient-to-br from-[#02006c] to-indigo-900 rounded-[24px] p-6 text-white shadow-lg relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-surface/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-gold/10 rounded-full blur-xl -ml-10 -mb-10"></div>
+          <div className="bg-gradient-to-br from-[#bb3501] via-[#d94601] to-[#ee4923] rounded-[24px] p-6 text-white shadow-lg relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/15 rounded-full blur-2xl -mr-10 -mt-10"></div>
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-amber-300/15 rounded-full blur-xl -ml-10 -mb-10"></div>
             
             <div className="relative z-10 flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-surface/15 rounded-full flex items-center justify-center mb-3 border border-white/20 shadow-inner">
-                <Coins className="w-6 h-6 text-amber-300 animate-pulse" />
+              <div className="w-12 h-12 bg-white/15 rounded-full flex items-center justify-center mb-3 border border-white/25 shadow-inner">
+                <Coins className="w-6 h-6 text-amber-200 animate-pulse" />
               </div>
-              <p className="text-indigo-200 text-[10px] font-bold tracking-wider uppercase mb-1">Main Wallet / Coins</p>
+              <p className="text-[#ffe8de] text-[10px] font-bold tracking-wider uppercase mb-1">Main Wallet / Coins</p>
               <h2 className="text-3xl font-black tracking-tight">₹{walletBalance.toFixed(2)}</h2>
               
-              <div className="mt-3 pt-3 border-t border-white/10 w-full flex items-center justify-around gap-2 text-xs">
+              <div className="mt-3 pt-3 border-t border-white/20 w-full flex items-center justify-around gap-2 text-xs">
                 <div className="flex flex-col items-center">
-                  <span className="text-[10px] text-emerald-300 font-semibold uppercase">Available to Spend</span>
-                  <span className="text-sm font-extrabold text-emerald-200">₹{Number(availableBalance).toFixed(2)}</span>
+                  <span className="text-[10px] text-[#ffe8de] font-semibold uppercase">Available to Spend</span>
+                  <span className="text-sm font-extrabold text-white">₹{Number(availableBalance).toFixed(2)}</span>
                 </div>
                 {lockedRewardCoins > 0 && (
-                  <div className="flex flex-col items-center border-l border-white/10 pl-4">
-                    <span className="text-[10px] text-amber-300 font-semibold uppercase flex items-center gap-1">🔒 Locked Coins</span>
-                    <span className="text-sm font-extrabold text-amber-200">₹{lockedRewardCoins.toFixed(2)}</span>
+                  <div className="flex flex-col items-center border-l border-white/20 pl-4">
+                    <span className="text-[10px] text-amber-200 font-semibold uppercase flex items-center gap-1">🔒 Locked Coins</span>
+                    <span className="text-sm font-extrabold text-amber-100">₹{lockedRewardCoins.toFixed(2)}</span>
                   </div>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2 mt-3">
                 {redemptionPercentage !== null && (
-                  <span className="text-[10px] text-indigo-300 font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/5">
+                  <span className="text-[10px] text-[#ffe8de] font-semibold bg-white/15 px-3 py-1 rounded-full border border-white/15">
                     Use up to {redemptionPercentage}% of the product value on each order
                   </span>
                 )}
                 {lockedRewardCoins > 0 && (
-                  <span className="text-[10px] text-amber-300 font-semibold bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/30">
+                  <span className="text-[10px] text-amber-100 font-semibold bg-black/20 px-3 py-1 rounded-full border border-amber-200/30">
                     🔒 Locked until return window closes
                   </span>
                 )}
@@ -176,14 +176,14 @@ export default function WalletPage() {
           </div>
 
           {/* Refund Wallet Card — actual refunded money, kept separate from coins */}
-          <div className="bg-gradient-to-br from-sky-700 to-cyan-900 rounded-[24px] p-6 text-white shadow-lg relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#1b1411] via-[#2d1810] to-[#5e2107] rounded-[24px] p-6 text-white shadow-lg relative overflow-hidden">
             <div className="relative z-10 flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-surface/15 rounded-full flex items-center justify-center mb-3 border border-white/20 shadow-inner">
-                <Landmark className="w-6 h-6 text-cyan-200" />
+              <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-3 border border-[#ee4923]/40 shadow-inner">
+                <Landmark className="w-6 h-6 text-[#ff8a5c]" />
               </div>
-              <p className="text-cyan-100 text-[10px] font-bold tracking-wider uppercase mb-1">Refund/Cash wallet</p>
+              <p className="text-[#ffd6c4] text-[10px] font-bold tracking-wider uppercase mb-1">Refund/Cash wallet</p>
               <h2 className="text-3xl font-black tracking-tight">₹{Number(refundWalletBalance).toFixed(2)}</h2>
-              <span className="mt-3 text-[10px] text-cyan-100 font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/5">
+              <span className="mt-3 text-[10px] text-[#ffe8de] font-semibold bg-white/10 px-3 py-1 rounded-full border border-[#ee4923]/25">
                 Your refunded money — usable up to 100% on any order
               </span>
             </div>
@@ -202,7 +202,7 @@ export default function WalletPage() {
                     key={tab.key}
                     onClick={() => setHistoryTab(tab.key)}
                     className={`text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
-                      historyTab === tab.key ? 'bg-[#02006c] text-white' : 'text-[#02006c] hover:bg-slate-100'
+                      historyTab === tab.key ? 'bg-[#d94601] text-white shadow-sm' : 'text-[#bb3501] hover:bg-[#fff1eb]'
                     }`}
                   >
                     {tab.label}
@@ -237,14 +237,14 @@ export default function WalletPage() {
                               {txLabel(tx)}
                             </p>
                             {tx.wallet === 'REFUND' && (
-                              <span className="text-[9px] font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200 shrink-0 shadow-sm">
+                              <span className="text-[9px] font-bold text-[#5e2107] bg-[#fff1eb] px-1.5 py-0.5 rounded border border-[#ee4923]/25 shrink-0 shadow-sm">
                                 Refund/Cash wallet
                               </span>
                             )}
                             {tx.orderId && (
                               <span 
                                 onClick={() => navigate(`/order/${tx.orderId}`)}
-                                className="text-[9px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 cursor-pointer hover:bg-indigo-100 transition-colors shrink-0 shadow-sm"
+                                className="text-[9px] font-bold text-[#bb3501] bg-[#fff1eb] px-1.5 py-0.5 rounded border border-[#ee4923]/25 cursor-pointer hover:bg-[#ffe2d4] transition-colors shrink-0 shadow-sm"
                               >
                                 Order #{tx.orderId.slice(0, 5)}
                               </span>

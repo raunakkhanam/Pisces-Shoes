@@ -274,11 +274,11 @@ export default function LoginPage() {
         </button>
 
         {/* Logo Container */}
-        <div className="relative z-10 h-44 flex items-center justify-center mb-2 animate-fade-in drop-shadow-xl">
+        <div className="relative z-10 h-24 max-w-[68%] flex items-center justify-center mb-6 animate-fade-in drop-shadow-xl">
           <img
             src="/pisces-logo.png"
             alt="Pisces Logo"
-            className="h-full w-auto object-contain drop-shadow-md"
+            className="h-full max-w-full w-auto object-contain drop-shadow-md"
             onError={(e) => { e.target.style.display = 'none'; }}
           />
         </div>

@@ -77,7 +77,7 @@ export default function ReferralLandingPage() {
     <div className="flex flex-col items-center justify-center min-h-[75vh] px-4 text-center font-sans animate-fade-in">
       <img src="/icons/icon-192.png" alt="Pisces" className="w-24 h-24 rounded-2xl shadow-md mb-6" />
 
-      <h1 className="text-2xl font-black text-[#02006c] mb-2 nunito-heading">You're invited to Pisces!</h1>
+      <h1 className="text-2xl font-black text-[#bb3501] mb-2 nunito-heading">You're invited to Pisces!</h1>
       <p className="text-sm text-slate-500 max-w-sm mb-6 font-semibold">
         {platform === 'android' || platform === 'ios'
           ? `Opening the ${platform === 'ios' ? 'App Store' : 'Play Store'}… Install the app and your referral code will be applied at signup.`
@@ -86,23 +86,23 @@ export default function ReferralLandingPage() {
 
       <button
         onClick={async () => { if (await copyCode()) toast.success('Code copied!'); }}
-        className="flex items-center gap-3 px-5 py-3 mb-6 border-2 border-dashed border-[#02006c]/30 rounded-xl cursor-pointer"
+        className="flex items-center gap-3 px-5 py-3 mb-6 border-2 border-dashed border-[#d94601]/35 bg-[#fff5f0] rounded-xl cursor-pointer"
       >
-        <span className="text-xl font-black tracking-widest text-[#02006c]">{code}</span>
-        {copied ? <Check className="w-5 h-5 text-emerald-600" /> : <Copy className="w-5 h-5 text-slate-400" />}
+        <span className="text-xl font-black tracking-widest text-[#bb3501]">{code}</span>
+        {copied ? <Check className="w-5 h-5 text-emerald-600" /> : <Copy className="w-5 h-5 text-[#d94601]/70" />}
       </button>
 
       <div className="flex flex-col gap-3 w-full max-w-xs">
         <button
           onClick={handleGetApp}
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-[#0B132B] hover:bg-[#02006c] text-white text-sm font-black uppercase rounded-xl shadow-md transition-all cursor-pointer"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#bb3501] to-[#ee4923] hover:opacity-95 text-white text-sm font-black uppercase rounded-xl shadow-md transition-all cursor-pointer"
         >
           <Download className="w-4 h-4" />
           {platform === 'ios' ? 'Copy code & get the app' : 'Get the app'}
         </button>
         <button
           onClick={() => navigate(signupPath, { replace: true })}
-          className="flex items-center justify-center gap-2 px-6 py-3 text-[#02006c] text-sm font-black uppercase rounded-xl border border-slate-200 transition-all cursor-pointer"
+          className="flex items-center justify-center gap-2 px-6 py-3 text-[#bb3501] text-sm font-black uppercase rounded-xl border border-[#d94601]/25 hover:bg-[#fff5f0] transition-all cursor-pointer"
         >
           <Globe className="w-4 h-4" />
           Continue on website

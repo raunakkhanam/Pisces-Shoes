@@ -168,9 +168,9 @@ export default function ReferEarnPage() {
               onClick={() => navigate(-1)}
               className="p-2 -ml-2 hover:bg-surface rounded-full transition-colors active:scale-95 cursor-pointer"
             >
-              <ChevronLeft className="w-5 h-5 text-[#02006c]" />
+              <ChevronLeft className="w-5 h-5 text-[#bb3501]" />
             </button>
-            <h1 className="text-[17px] font-bold text-[#02006c]">Refer &amp; Earn</h1>
+            <h1 className="text-[17px] font-bold text-[#bb3501]">Refer &amp; Earn</h1>
           </div>
         </div>
       </div>
@@ -183,14 +183,14 @@ export default function ReferEarnPage() {
           <p className="text-[13px] text-slate-400">Sign in to get your unique referral code and earn coins.</p>
           <button
             onClick={() => navigate('/login')}
-            className="mt-5 bg-[#02006c] text-white font-bold text-[13px] px-6 py-2.5 rounded-lg hover:bg-[#02006c]/90 transition-all shadow-md active:scale-[0.98]"
+            className="mt-5 bg-gradient-to-r from-[#bb3501] to-[#ee4923] text-white font-bold text-[13px] px-6 py-2.5 rounded-lg hover:opacity-95 transition-all shadow-md active:scale-[0.98]"
           >
             Go to Login
           </button>
         </div>
       ) : loading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3">
-          <Loader2 className="w-8 h-8 text-[#0B132B] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#d94601] animate-spin" />
           <p className="text-[13px] text-slate-400 font-medium">Loading your referral info...</p>
         </div>
       ) : (
@@ -199,16 +199,16 @@ export default function ReferEarnPage() {
             <div className="md:col-span-7 space-y-4 flex flex-col gap-4">
 
           {/* Hero Banner */}
-          <div className="bg-gradient-to-br from-[#02006c] to-indigo-900 rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden mt-2">
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#0B132B]/20 rounded-full blur-2xl" />
-            <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-[#0B132B]/20 rounded-full blur-2xl" />
+          <div className="bg-gradient-to-br from-[#bb3501] via-[#d94601] to-[#ee4923] rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden mt-2">
+            <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/15 rounded-full blur-2xl" />
+            <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-white/15 rounded-full blur-2xl" />
             <div className="relative z-10 flex flex-col items-center">
-              <div className="w-14 h-14 bg-surface/20 rounded-full flex items-center justify-center mb-3 border border-white/30">
-                <Gift className="w-7 h-7 text-amber-300" />
+              <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mb-3 border border-white/30">
+                <Gift className="w-7 h-7 text-amber-200" />
               </div>
               <h2 className="text-2xl font-black mb-1 tracking-tight">Invite &amp; Earn!</h2>
-              <p className="text-sm text-indigo-200 font-medium px-4 leading-snug">
-                Earn <span className="text-amber-300 font-black">{referralData?.stats?.coinsPerOrder ?? referralData?.stats?.coinsPerReferral ?? 0} coins</span> for every successful order placed by a friend who joins with your code.
+              <p className="text-sm text-[#ffe8de] font-medium px-4 leading-snug">
+                Earn <span className="text-amber-200 font-black">{referralData?.stats?.coinsPerOrder ?? referralData?.stats?.coinsPerReferral ?? 0} coins</span> for every successful order placed by a friend who joins with your code.
                 <br />
                 <span className="text-xs opacity-90 mt-2 block">Coins go into your wallet and can pay for up to {referralData?.stats?.maxUsagePercentage ?? 0}% of the product value of an order.</span>
               </p>
@@ -219,7 +219,7 @@ export default function ReferEarnPage() {
           {referralData?.stats && (
             <div className="grid grid-cols-3 gap-3">
               {[
-                { label: 'Total Referrals', value: referralData.stats.totalReferrals, icon: Users, color: 'text-indigo-500', bg: 'bg-indigo-50' },
+                { label: 'Total Referrals', value: referralData.stats.totalReferrals, icon: Users, color: 'text-[#d94601]', bg: 'bg-[#fff1eb]' },
                 { label: 'Successful', value: referralData.stats.completedReferrals, icon: CheckCircle2, color: 'text-emerald-500', bg: 'bg-emerald-50' },
                 { label: 'Coins Earned', value: referralData.stats.totalCoinsEarned, icon: Coins, color: 'text-amber-500', bg: 'bg-amber-50' },
               ].map((stat) => (
@@ -237,12 +237,12 @@ export default function ReferEarnPage() {
           {/* Share Code Section */}
           <div className="bg-surface rounded-xl p-5 shadow-sm border border-white/10">
             <p className="text-[12px] font-bold text-slate-400 mb-3 text-center uppercase tracking-wider">Your Referral Code</p>
-            <div className="flex items-center justify-between bg-gold/10 border border-gold/20 rounded-lg p-2 pl-4 mb-4">
-              <span className="text-xl font-black text-[#0B132B] tracking-widest">{referralCode}</span>
+            <div className="flex items-center justify-between bg-[#fff5f0] border border-[#ee4923]/25 rounded-lg p-2 pl-4 mb-4">
+              <span className="text-xl font-black text-[#bb3501] tracking-widest">{referralCode}</span>
               <button
                 onClick={handleCopy}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-md font-bold text-sm transition-all ${
-                  copied ? 'bg-emerald-500 text-white' : 'bg-[#02006c] text-white hover:bg-[#02006c]/90'
+                  copied ? 'bg-emerald-500 text-white' : 'bg-[#d94601] text-white hover:bg-[#bb3501]'
                 }`}
               >
                 {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -273,8 +273,8 @@ export default function ReferEarnPage() {
               className="w-full flex items-center justify-between px-5 py-4"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
-                  <Gift className="w-4 h-4 text-indigo-500" />
+                <div className="w-8 h-8 bg-[#fff1eb] rounded-lg flex items-center justify-center">
+                  <Gift className="w-4 h-4 text-[#d94601]" />
                 </div>
                 <div className="text-left">
                   <p className="text-[13px] font-bold text-slate-800">Have a friend's code?</p>
@@ -296,7 +296,7 @@ export default function ReferEarnPage() {
                       <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest leading-none mb-1">
                         Referred By
                       </p>
-                      <p className="text-[13px] font-black text-[#02006c] leading-tight">
+                      <p className="text-[13px] font-black text-[#bb3501] leading-tight">
                         {referralData.referredBy?.name || 'Pisces Friend'}
                       </p>
                       {referralData.referredBy?.code && (
@@ -319,12 +319,12 @@ export default function ReferEarnPage() {
                   onChange={e => setApplyCode(e.target.value.toUpperCase())}
                   placeholder="Enter referral code"
                   maxLength={12}
-                  className="flex-1 px-3 py-2.5 bg-surface border border-white/10 rounded-lg text-[13px] font-bold tracking-widest focus:outline-none focus:border-[#0B132B] transition-all uppercase"
+                  className="flex-1 px-3 py-2.5 bg-surface border border-white/10 rounded-lg text-[13px] font-bold tracking-widest focus:outline-none focus:border-[#d94601] transition-all uppercase"
                 />
                 <button
                   onClick={handleApplyCode}
                   disabled={applying}
-                  className="bg-[#02006c] text-white font-bold text-[12px] px-4 py-2.5 rounded-lg hover:bg-[#02006c]/90 transition-all disabled:opacity-60 flex items-center gap-1.5"
+                  className="bg-[#d94601] text-white font-bold text-[12px] px-4 py-2.5 rounded-lg hover:bg-[#bb3501] transition-all disabled:opacity-60 flex items-center gap-1.5"
                 >
                   {applying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   Apply
@@ -397,7 +397,7 @@ export default function ReferEarnPage() {
                 { n: 3, title: 'You earn on every order', desc: `You get ${referralData?.stats?.coinsPerOrder ?? 0} coins for each order they complete (usable after its return window).` },
               ].map((step) => (
                 <div key={step.n} className="flex gap-4 relative z-10">
-                  <div className="w-8 h-8 rounded-full bg-[#0B132B]/10 border border-[#0B132B]/30 flex items-center justify-center flex-shrink-0 text-[#0B132B] font-black text-sm">
+                  <div className="w-8 h-8 rounded-full bg-[#fff1eb] border border-[#ee4923]/30 flex items-center justify-center flex-shrink-0 text-[#bb3501] font-black text-sm">
                     {step.n}
                   </div>
                   <div className="pt-1.5">

@@ -701,11 +701,11 @@ export default function Home() {
         {!isMobileAppWebView() && (
           <div
             onClick={() => navigate('/refer')}
-            className="bg-gradient-to-r from-[#02006c] to-purple-800 text-white text-center py-2.5 px-4 rounded-2xl cursor-pointer hover:opacity-95 transition-opacity flex justify-center items-center gap-2 shadow-md"
+            className="bg-gradient-to-r from-[#bb3501] via-[#d94601] to-[#ee4923] text-white text-center py-2.5 px-4 rounded-2xl cursor-pointer hover:opacity-95 transition-opacity flex justify-center items-center gap-2 shadow-md"
           >
             <span className="animate-pulse">🎁</span>
             <p className="text-[11px] md:text-sm font-black tracking-wide">
-              Refer friends and Earn <span className="text-amber-300 font-extrabold">{systemSettings?.referralRewardPerOrder ?? 200} coins</span> on every successful order they place!
+              Refer friends and Earn <span className="text-amber-200 font-extrabold">{systemSettings?.referralRewardPerOrder ?? 200} coins</span> on every successful order they place!
             </p>
             <span className="animate-pulse">🎁</span>
           </div>
@@ -718,13 +718,13 @@ export default function Home() {
             {(systemSettings?.marqueeEnabled !== false) && !user && (
               <div
                 onClick={() => isMobileAppWebView() && navigate('/login')}
-                className={`w-full bg-[#0B132B] rounded-xl py-4 overflow-hidden select-none marquee-container relative mb-2 ${isMobileAppWebView() ? 'cursor-pointer' : ''}`}
+                className={`w-full bg-gradient-to-r from-[#9c2a00] via-[#bb3501] to-[#db4601] rounded-xl py-4 overflow-hidden select-none marquee-container relative mb-2 shadow-sm ${isMobileAppWebView() ? 'cursor-pointer' : ''}`}
               >
-                <div className="animate-marquee flex items-center gap-8 text-[11px] font-bold text-amber-400 tracking-wider uppercase font-sans">
+                <div className="animate-marquee flex items-center gap-8 text-[11px] font-bold text-amber-100 tracking-wider uppercase font-sans">
                   <span>{isMobileAppWebView() ? `Login & Get ${systemSettings?.welcomeBonusCoins || 1000} Coins in your App Wallet. *T&C apply.` : `Download the Pisces App, Login & Get ${systemSettings?.welcomeBonusCoins || 1000} Welcome Coins. *T&C apply.`}</span>
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400/50 flex-shrink-0" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-200/70 flex-shrink-0" />
                   <span>{isMobileAppWebView() ? `Login & Get ${systemSettings?.welcomeBonusCoins || 1000} Coins in your App Wallet. *T&C apply.` : `Download the Pisces App, Login & Get ${systemSettings?.welcomeBonusCoins || 1000} Welcome Coins. *T&C apply.`}</span>
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400/50 flex-shrink-0" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-200/70 flex-shrink-0" />
                 </div>
               </div>
             )}
