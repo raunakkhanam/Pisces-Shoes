@@ -1,11 +1,11 @@
 const LegalPolicy = require('../Models/LegalPolicy');
 
 // Default initial content
-const DEFAULT_PRIVACY = `Privacy Policy for Aramish
+const DEFAULT_PRIVACY = `Privacy Policy for Pisces
 
 Last Updated: June 2026
 
-At Aramish, we take your privacy seriously. This policy describes how we collect, use, and protect your personal data when you use our marketplace.
+At Pisces, we take your privacy seriously. This policy describes how we collect, use, and protect your personal data when you use our marketplace.
 
 1. DATA COLLECTION
 We collect information that you provide when creating an account, such as your business name, email address, and contact details.
@@ -16,10 +16,10 @@ We use your information to facilitate transactions, provide customer support, an
 3. DATA PROTECTION
 We implement industry-standard security measures to ensure the safety of your personal information.`;
 
-const DEFAULT_TERMS = `Terms & Conditions for Aramish
+const DEFAULT_TERMS = `Terms & Conditions for Pisces
 
 1. ACCEPTANCE OF TERMS
-By accessing and using the Aramish platform, you agree to comply with these terms.
+By accessing and using the Pisces platform, you agree to comply with these terms.
 
 2. VENDOR OBLIGATIONS
 Vendors must provide accurate product information and maintain professional standards of service.
@@ -27,7 +27,7 @@ Vendors must provide accurate product information and maintain professional stan
 3. PAYMENTS & COMMISSIONS
 All transactions are subject to platform commissions as defined in the Finance section.`;
 
-const DEFAULT_RETURN_EXCHANGE = `Return & Exchange Policy for Aramish
+const DEFAULT_RETURN_EXCHANGE = `Return & Exchange Policy for Pisces
 
 1. RETURNS & REFUNDS
 Any delivered item can be returned within 2 days of delivery, provided it is unused, unworn, and returned in its original box with all tags intact. Once the returned item passes quality inspection, the refund is credited to your original payment method, bank account, UPI, or wallet as chosen at the time of the request.

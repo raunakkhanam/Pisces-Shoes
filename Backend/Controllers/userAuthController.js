@@ -128,7 +128,7 @@ const sendOtp = async (req, res) => {
         const senderId = process.env.SMS_INDIA_HUB_SENDER_ID || process.env.SMS_SENDER_ID || 'BGADEC';
         const peId = process.env.SMS_INDIA_HUB_PE_ID || process.env.SMS_PE_ID;
         const templateId = process.env.SMS_INDIA_HUB_DLT_TEMPLATE_ID || process.env.SMS_TEMPLATE_ID;
-        const appName = process.env.SMS_INDIA_HUB_APP_NAME || 'aramish shoes';
+        const appName = process.env.SMS_INDIA_HUB_APP_NAME || 'pisces shoes';
         const rawUrl = process.env.SMS_INDIA_HUB_URL || 'http://cloud.smsindiahub.in/vendorsms/pushsms.aspx';
         const gwid = process.env.SMS_INDIA_HUB_GWID || '2';
         const timeoutMs = parseInt(process.env.SMS_INDIA_HUB_TIMEOUT_MS, 10) || 10000;

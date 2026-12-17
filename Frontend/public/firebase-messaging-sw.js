@@ -4,12 +4,13 @@ importScripts("https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-comp
 
 // Initialize Firebase App in the service worker
 firebase.initializeApp({
-  apiKey: "AIzaSyCUOAGEtCCTGrpj7OIvcJKD_5tvA4qXyK8",
-  authDomain: "aramish-17001.firebaseapp.com",
-  projectId: "aramish-17001",
-  storageBucket: "aramish-17001.firebasestorage.app",
-  messagingSenderId: "166724734983",
-  appId: "1:166724734983:web:2107ff64b1f0c24ff61aa2"
+  apiKey: "AIzaSyB7VQxq0HKKAa3WjuTvV1f8GnyEvbewtbc",
+  authDomain: "pisces-4a897.firebaseapp.com",
+  projectId: "pisces-4a897",
+  storageBucket: "pisces-4a897.firebasestorage.app",
+  messagingSenderId: "703737132362",
+  appId: "1:703737132362:web:808ec87e61f471a3cafdb3",
+  measurementId: "G-L1KRCQ0T16"
 });
 
 // Retrieve an instance of Firebase Messaging so that it can handle background messages
@@ -18,9 +19,9 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   console.log('[firebase-messaging-sw.js] Received background message ', payload);
   
-  const notificationTitle = payload.notification?.title || payload.data?.title || "Aramish Shoes";
+  const notificationTitle = payload.notification?.title || payload.data?.title || "Pisces Shoes";
   const notificationOptions = {
-    body: payload.notification?.body || payload.data?.body || "You have a new update from Aramish!",
+    body: payload.notification?.body || payload.data?.body || "You have a new update from Pisces!",
     icon: payload.notification?.icon || payload.data?.image || "/icons/icon-192.png",
     badge: "/icons/icon-192.png",
     vibrate: [200, 100, 200],

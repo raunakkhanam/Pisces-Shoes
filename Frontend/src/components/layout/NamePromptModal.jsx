@@ -89,7 +89,7 @@ export default function NamePromptModal() {
           localStorage.setItem('userInfo', JSON.stringify(parsed));
         } catch { /* ignore */ }
 
-        toast.success(`Welcome to Aramish, ${cleanName}! ✨`);
+        toast.success(`Welcome to Pisces, ${cleanName}! ✨`);
       } else {
         setError(data.message || 'Failed to update name');
       }
@@ -118,7 +118,7 @@ export default function NamePromptModal() {
         </div>
 
         <h2 className="text-xl font-black text-[#02006c] nunito-heading">
-          Welcome to Aramish!
+          Welcome to Pisces!
         </h2>
         <p className="text-xs text-slate-500 font-semibold mt-1.5 leading-relaxed px-2">
           What should we call you? Enter your name so your orders and referrals display your identity.

@@ -62,7 +62,7 @@ export default function ReferEarnPage() {
 
   const referralCode = referralData?.referralCode || '...';
   // No emoji: it arrives as a broken "?" character in WhatsApp when shared from the app
-  const shareText = `Hey! Join Aramish using my referral code ${referralCode}. Install the app here:`;
+  const shareText = `Hey! Join Pisces using my referral code ${referralCode}. Install the app here:`;
   const shareUrl = buildReferralShareUrl(referralCode);
   const fullShareText = `${shareText}\n\n${shareUrl}`;
 
@@ -70,7 +70,7 @@ export default function ReferEarnPage() {
   // the app calls window.aramishGetShareData() and falls back to title + URL when it is absent.
   useEffect(() => {
     if (!referralData?.referralCode) return undefined;
-    window.aramishGetShareData = () => ({ title: 'Join Aramish!', text: fullShareText, url: shareUrl });
+    window.aramishGetShareData = () => ({ title: 'Join Pisces!', text: fullShareText, url: shareUrl });
     return () => { delete window.aramishGetShareData; };
   }, [referralData?.referralCode, fullShareText, shareUrl]);
 
@@ -100,16 +100,16 @@ export default function ReferEarnPage() {
       // The app's native share sheet must share `text` (it already contains the /r/CODE link);
       // `url` is the referral link on its own, for handlers that read that field.
       window.flutter_inappwebview.callHandler('shareContent', {
-        title: 'Join Aramish!',
+        title: 'Join Pisces!',
         text: fullShareText,
         url: shareUrl
       });
     } else if (navigator.share) {
-      const shareData = { title: 'Join Aramish!', text: shareText, url: shareUrl };
-      // Attach the logo so the share sheet previews the Aramish brand instead of a generic letter tile
+      const shareData = { title: 'Join Pisces!', text: shareText, url: shareUrl };
+      // Attach the logo so the share sheet previews the Pisces brand instead of a generic letter tile
       try {
         const blob = await fetch('/icons/icon-192.png').then((res) => res.blob());
-        const logoFile = new File([blob], 'aramish-logo.png', { type: 'image/png' });
+        const logoFile = new File([blob], 'pisces-logo.png', { type: 'image/png' });
         if (navigator.canShare?.({ files: [logoFile] })) {
           shareData.files = [logoFile];
           // Some targets drop `url` when files are attached, so put the link in the text instead
@@ -297,7 +297,7 @@ export default function ReferEarnPage() {
                         Referred By
                       </p>
                       <p className="text-[13px] font-black text-[#02006c] leading-tight">
-                        {referralData.referredBy?.name || 'Aramish Friend'}
+                        {referralData.referredBy?.name || 'Pisces Friend'}
                       </p>
                       {referralData.referredBy?.code && (
                         <p className="text-[10px] text-slate-500 font-mono font-bold mt-0.5">

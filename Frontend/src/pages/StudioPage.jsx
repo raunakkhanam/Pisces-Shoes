@@ -471,8 +471,8 @@ export default function StudioPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Aramish Studio Reel by @${post.username}`,
-          text: post.desc || 'Check out this awesome review reel on Aramish!',
+          title: `Pisces Studio Reel by @${post.username}`,
+          text: post.desc || 'Check out this awesome review reel on Pisces!',
           url: shareUrl
         });
       } catch (err) {

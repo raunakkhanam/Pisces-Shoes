@@ -516,7 +516,7 @@ exports.syncOrderStatus = async (req, res) => {
                 const latestTrack = shipmentTrack[0];
                 const currentStatus = latestTrack.current_status;
 
-                // Map to Aramish status
+                // Map to Pisces status
                 let mappedStatus = order.status;
                 const srStatus = currentStatus ? String(currentStatus).toUpperCase().trim() : '';
 
@@ -662,7 +662,7 @@ exports.webhookReceiver = async (req, res) => {
                 return res.status(200).json({ success: true, ignored: 'superseded AWB' });
             }
 
-            // Map Shiprocket status to Aramish status
+            // Map Shiprocket status to Pisces status
             let mappedStatus = order.status;
             const srStatus = currentStatus ? String(currentStatus).toUpperCase().trim() : '';
             const previousCourier = { awb: order.awbCode, courierName: order.courierName };
@@ -764,7 +764,7 @@ exports.webhookReceiver = async (req, res) => {
                         let phone = smsPhone.toString().replace(/\D/g, '');
                         if (phone.length === 10) phone = '91' + phone;
 
-                        const msg = `Dear Customer, your Aramish order tracking update: Status is now ${currentStatus || mappedStatus}.`;
+                        const msg = `Dear Customer, your Pisces order tracking update: Status is now ${currentStatus || mappedStatus}.`;
                         const smsSenderId = process.env.SMS_INDIA_HUB_SENDER_ID || process.env.SMS_SENDER_ID || 'BGADEC';
                         const rawUrl = process.env.SMS_INDIA_HUB_URL || 'https://cloud.smsindiahub.in/vendorsms/pushsms.aspx';
                         const gwid = process.env.SMS_INDIA_HUB_GWID || '2';

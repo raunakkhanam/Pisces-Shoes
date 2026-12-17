@@ -200,7 +200,7 @@ const getReturnWarehouse = () => {
   }
   const env = (key) => String(process.env[key]).trim();
   return {
-    name: (process.env.RETURN_SHIPPING_NAME || '').trim() || 'Aramish Warehouse',
+    name: (process.env.RETURN_SHIPPING_NAME || '').trim() || 'Pisces Warehouse',
     address: env(RETURN_WAREHOUSE_ENV.address),
     address_2: (process.env.RETURN_SHIPPING_ADDRESS_2 || '').trim(),
     city: env(RETURN_WAREHOUSE_ENV.city),

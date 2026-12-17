@@ -662,7 +662,7 @@ The amount you paid will be refunded to your Refund/Cash wallet.`
       key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_mockkey',
       amount: Math.round(exchangePriceDifference * 100),
       currency: 'INR',
-      name: 'Aramish',
+      name: 'Pisces',
       description: 'Exchange price difference',
       handler: function (response) {
         setPayingExchangeDifference(false);
@@ -1549,12 +1549,12 @@ The amount you paid will be refunded to your Refund/Cash wallet.`
               </div>
             </div>
 
-            {/* Shop more from Aramish button (Only visible on desktop) */}
+            {/* Shop more from Pisces button (Only visible on desktop) */}
             <button 
               onClick={() => navigate('/')}
               className="hidden md:block w-full border border-[#0B132B] text-[#0B132B] font-black text-xs py-3.5 rounded-xl hover:bg-gold/10 transition-all uppercase tracking-wider text-center cursor-pointer shadow-3xs"
             >
-              Shop more from Aramish
+              Shop more from Pisces
             </button>
 
           </div>
@@ -1569,7 +1569,7 @@ The amount you paid will be refunded to your Refund/Cash wallet.`
            onClick={() => navigate('/')}
            className="w-full border border-[#0B132B] text-[#0B132B] font-bold text-[13px] py-2.5 rounded-lg hover:bg-[#0B132B]/5 active:bg-[#0B132B]/10 transition-colors cursor-pointer"
          >
-           Shop more from Aramish
+           Shop more from Pisces
          </button>
       </div>
 

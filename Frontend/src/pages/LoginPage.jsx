@@ -276,8 +276,8 @@ export default function LoginPage() {
         {/* Logo Container */}
         <div className="relative z-10 h-44 flex items-center justify-center mb-2 animate-fade-in drop-shadow-xl">
           <img
-            src="/aramish-logo.png"
-            alt="Aramish Logo"
+            src="/pisces-logo.png"
+            alt="Pisces Logo"
             className="h-full w-auto object-contain drop-shadow-md"
             onError={(e) => { e.target.style.display = 'none'; }}
           />

@@ -5,7 +5,7 @@ const CategoryChip = require('../Models/CategoryChip');
 const { getImagePath } = require('../utils/imageHelper');
 
 const SITE_URL = 'https://aramishshoes.com';
-const FALLBACK_IMAGE = `${SITE_URL}/aramish-logo.png`;
+const FALLBACK_IMAGE = `${SITE_URL}/pisces-logo.png`;
 
 const escapeHtml = (str = '') =>
   String(str).replace(/[&<>"']/g, (c) => ({
@@ -45,7 +45,7 @@ router.get('/product/:id', async (req, res) => {
     if (!product) {
       res.set('Content-Type', 'text/html');
       return res.status(404).send(renderMetaPage({
-        title: 'Aramish – Shop Smarter',
+        title: 'Pisces – Shop Smarter',
         description: '100% Genuine Footwear',
         image: FALLBACK_IMAGE,
         url: productUrl
@@ -55,11 +55,11 @@ router.get('/product/:id', async (req, res) => {
     const image = toAbsoluteImageUrl(product.images && product.images[0]) || FALLBACK_IMAGE;
     const description = product.description
       ? String(product.description).slice(0, 200)
-      : `Buy ${product.name} at ₹${product.sellingPrice} on Aramish`;
+      : `Buy ${product.name} at ₹${product.sellingPrice} on Pisces`;
 
     res.set('Content-Type', 'text/html');
     res.send(renderMetaPage({
-      title: `${product.name} | Aramish`,
+      title: `${product.name} | Pisces`,
       description,
       image,
       url: productUrl
@@ -67,7 +67,7 @@ router.get('/product/:id', async (req, res) => {
   } catch (err) {
     res.set('Content-Type', 'text/html');
     res.status(500).send(renderMetaPage({
-      title: 'Aramish – Shop Smarter',
+      title: 'Pisces – Shop Smarter',
       description: '100% Genuine Footwear',
       image: FALLBACK_IMAGE,
       url: productUrl
@@ -114,7 +114,7 @@ router.get('/catalog-feed.csv', async (req, res) => {
         `${SITE_URL}/product/${p._id}`,
         images[0],
         images.slice(1, 10).join(','),
-        p.brandName && !/^generic$/i.test(p.brandName.trim()) ? p.brandName : 'Aramish',
+        p.brandName && !/^generic$/i.test(p.brandName.trim()) ? p.brandName : 'Pisces',
         categoryNames.get(String(p.category)) || p.category || ''
       ].map(csvCell).join(','));
     }

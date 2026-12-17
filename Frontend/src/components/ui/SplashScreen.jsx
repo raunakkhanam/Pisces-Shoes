@@ -27,7 +27,7 @@ export default function SplashScreen({ onFinish }) {
         ) : (
           <div className="w-10 h-10 rounded-full border-4 border-yellow-500/20 border-t-yellow-500 animate-spin" />
         )}
-        <img src="/aramish-logo.png" alt="Aramish Logo" className="w-48 h-auto object-contain -mt-6 md:-mt-10" />
+        <img src="/pisces-logo.png" alt="Pisces Logo" className="w-48 h-auto object-contain -mt-6 md:-mt-10" />
       </div>
     </div>
   );

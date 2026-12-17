@@ -211,7 +211,7 @@ export default function CategoriesPage() {
     type: (p.category || '').toLowerCase(),
     subCategory: p.subCategory ? p.subCategory.toLowerCase() : '',
     image: p.images && p.images[0] ? p.images[0] : '',
-    brandName: 'Aramish',
+    brandName: 'Pisces',
     flags: p.flags || {},
     stock: p.stock || 0,
     sales: p.sales || 0,
@@ -232,7 +232,7 @@ export default function CategoriesPage() {
           </button>
           <div>
             <h1 className="text-sm font-black text-white tracking-wide uppercase font-syne">
-              Discover <span>Aramish</span>
+              Discover <span>Pisces</span>
             </h1>
             <p className="text-[10px] text-white/90 font-bold uppercase tracking-widest font-sans mt-0.5">
               Trend Starts Here

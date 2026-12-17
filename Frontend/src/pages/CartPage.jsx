@@ -313,7 +313,7 @@ export default function CartPage() {
 
   return (
     <div className="flex-grow flex flex-col bg-surface pb-40 md:pb-12 relative font-sans select-none">
-      {/* Header - Kept identical to original Aramish theme per request (Mobile Only) */}
+      {/* Header - Kept identical to original Pisces theme per request (Mobile Only) */}
       <header className="sticky top-0 bg-white border-b border-gold/20 px-4 py-3 flex items-center justify-between z-45 shadow-sm md:hidden">
         <div className="flex items-center gap-3">
           <button 
@@ -533,7 +533,7 @@ export default function CartPage() {
               </button>
 
               <div className="text-[10px] text-slate-400 font-semibold text-center leading-relaxed">
-                By placing your order, you agree to Aramish's{' '}
+                By placing your order, you agree to Pisces's{' '}
                 <Link to="/terms" className="text-[#0B132B] underline hover:text-gold">Terms of Service</Link>
                 {' '}and{' '}
                 <Link to="/privacy" className="text-[#0B132B] underline hover:text-gold">Privacy Policy</Link>.

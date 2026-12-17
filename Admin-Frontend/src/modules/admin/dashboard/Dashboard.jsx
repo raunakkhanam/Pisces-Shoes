@@ -54,7 +54,7 @@ const Dashboard = () => {
     let csvContent = "\uFEFF"; // Add BOM for Excel UTF-8 support
     
     // Header
-    csvContent += "Aramish Admin System Report\n";
+    csvContent += "Pisces Admin System Report\n";
     csvContent += `Generated At,${formatDateTime(new Date())}\n\n`;
     
     // Overview Metrics

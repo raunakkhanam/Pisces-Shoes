@@ -435,7 +435,7 @@ export default function ReviewOrderPage() {
         amount: Math.round(grandTotal * 100), // Razorpay takes whole paise
 
         currency: "INR",
-        name: "Aramish",
+        name: "Pisces",
         description: "Purchase Transaction",
         handler: function (response) {
           unplacedPaymentIdRef.current = response.razorpay_payment_id;
@@ -856,7 +856,7 @@ export default function ReviewOrderPage() {
             </div>
           </div>
 
-          {/* Aramish Wallet Cash Redemption */}
+          {/* Pisces Wallet Cash Redemption */}
           {walletBalance > 0 && walletPreview?.walletEnabled !== false && (
             <div>
               <div className="flex items-center gap-2 mb-2 px-1 text-[#02006c]">

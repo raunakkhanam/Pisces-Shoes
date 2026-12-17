@@ -30,6 +30,6 @@ async function test(appName, templateOverride) {
 }
 
 async function run() {
-    await test('Aramish', 'Welcome to the ${appName} powered by Appzeto.Your OTP for registration is ${otp}.BGADEC');
+    await test('Pisces', 'Welcome to the ${appName} powered by Appzeto.Your OTP for registration is ${otp}.BGADEC');
 }
 run();

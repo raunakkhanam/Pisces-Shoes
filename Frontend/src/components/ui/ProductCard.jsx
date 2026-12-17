@@ -37,7 +37,7 @@ function ProductCard({ product }) {
       case 'tee':
       case 'pants':
       case 'outfit': return 'Roadster';
-      default: return 'Aramish Originals';
+      default: return 'Pisces Originals';
     }
   };
 
@@ -54,7 +54,7 @@ function ProductCard({ product }) {
     }
   };
 
-  const brandName = "Aramish";
+  const brandName = "Pisces";
 
   let baseSellingPrice = product.price || product.sellingPrice;
   let baseMrp = product.originalPrice || product.mrp;
@@ -186,7 +186,7 @@ function ProductCard({ product }) {
         {/* Description / Product Name */}
         <div className="h-4 overflow-hidden mt-0.5 flex items-center justify-between">
           <p className="text-[14px] md:text-[15px] text-[#0B132B] truncate font-logo">
-            {product.brandName || "Aramish"}
+            {product.brandName || "Pisces"}
           </p>
           {product.sku && (
             <span className="text-[9px] font-mono font-semibold text-slate-400 truncate max-w-[50%]">

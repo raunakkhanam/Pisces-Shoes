@@ -80,8 +80,8 @@ const Auth = () => {
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center mb-5">
             <img 
-              src="/aramish-logo.png" 
-              alt="Aramish Logo" 
+              src="/pisces-logo.png" 
+              alt="Pisces Logo" 
               className="h-16 w-auto object-contain"
               onError={(e) => {
                 e.target.style.display = 'none';
@@ -93,7 +93,7 @@ const Auth = () => {
             </div>
           </div>
           <h1 className="text-3xl font-semibold text-slate-900 tracking-tight font-montserrat uppercase">
-            Aramish<span className="text-[#0B132B]">.</span> Admin
+            Pisces<span className="text-[#0B132B]">.</span> Admin
           </h1>
           <p className="text-slate-600 font-black uppercase tracking-[2px] text-[11px] mt-1.5">Verified Management Session</p>
         </div>

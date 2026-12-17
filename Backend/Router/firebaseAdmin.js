@@ -74,7 +74,7 @@ const sendNotificationToUser = async (userId, payload) => {
       },
       data: {
         ...(data || {}),
-        title: title || 'Aramish',
+        title: title || 'Pisces',
         body: body || '',
         url: data?.url || '/'
       },
@@ -181,7 +181,7 @@ const sendNotificationToAdmins = async (payload) => {
       },
       data: {
         ...(data || {}),
-        title: title || 'Aramish Admin',
+        title: title || 'Pisces Admin',
         body: body || '',
         url: data?.url || '/admin/orders'
       },

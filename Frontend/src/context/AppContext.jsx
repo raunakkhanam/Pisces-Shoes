@@ -122,7 +122,7 @@ export const AppProvider = ({ children }) => {
           }
           return p.images && p.images[0] ? getImageUrl(p.images[0]) : '';
         })(),
-        brandName: 'Aramish',
+        brandName: 'Pisces',
         sales: p.sales || 0,
         quantity: item.quantity,
         stock: variant ? variant.stock : (p.stock !== undefined ? p.stock : 0),
@@ -341,7 +341,7 @@ export const AppProvider = ({ children }) => {
           type: (p.category || p.type || '').toLowerCase(),
           image: p.images && p.images[0] ? p.images[0] : (p.image || ''),
           images: p.images || (p.image ? [p.image] : []),
-          brandName: p.brandName || 'Aramish',
+          brandName: p.brandName || 'Pisces',
           sales: p.sales || 0
         }));
         setWishlist(normalised);
@@ -368,7 +368,7 @@ export const AppProvider = ({ children }) => {
               type: (product.category || product.type || '').toLowerCase(),
               image: product.images && product.images[0] ? product.images[0] : (product.image || ''),
               images: product.images || (product.image ? [product.image] : []),
-              brandName: product.brandName || 'Aramish',
+              brandName: product.brandName || 'Pisces',
               sales: product.sales || 0
             };
             return [...prev, normalised];
@@ -764,7 +764,7 @@ export const AppProvider = ({ children }) => {
         type: (product.category || product.type || '').toLowerCase(),
         image: product.images && product.images[0] ? product.images[0] : (product.image || ''),
         images: product.images || (product.image ? [product.image] : []),
-        brandName: product.brandName || 'Aramish',
+        brandName: product.brandName || 'Pisces',
         sales: product.sales || 0
       };
       setWishlist((prev) => {

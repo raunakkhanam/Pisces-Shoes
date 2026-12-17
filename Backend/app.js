@@ -241,7 +241,7 @@ app.get('/health', async (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.json({ success: true, message: 'Aramish API is running 🚀' });
+  res.json({ success: true, message: 'Pisces API is running 🚀' });
 });
 
 // 404 handler

@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const systemConfigSchema = new mongoose.Schema({
-  platformName: { type: String, default: 'Aramish' },
+  platformName: { type: String, default: 'Pisces' },
   supportEmail: { type: String, default: 'Info@aramishshoes.com' },
   helpline: { type: String, default: '+91 1800 123 4567' },
   currency: { type: String, default: 'INR (₹)' },

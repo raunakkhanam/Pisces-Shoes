@@ -229,8 +229,8 @@ export default function ProfilePage() {
         answer: "You can track your order status in the \"My Orders\" section if you are logged in, or using the tracking link in your email."
       },
       {
-        question: "What are Aramish Coins?",
-        answer: "Aramish Coins are our loyalty currency. You earn them on every purchase and can use them for discounts on future orders."
+        question: "What are Pisces Coins?",
+        answer: "Pisces Coins are our loyalty currency. You earn them on every purchase and can use them for discounts on future orders."
       },
       {
         question: "Can I change my avatar later?",
@@ -385,7 +385,7 @@ export default function ProfilePage() {
             <div className="relative z-20 w-[60%] space-y-1.5 mt-2">
               <h2 className="text-xl font-black text-[#02006c] leading-tight">
                 Welcome to<br/>
-                <span className="text-[#F59E0B] font-logo text-3xl font-normal tracking-wide drop-shadow-sm">Aramish</span>
+                <span className="text-[#F59E0B] font-logo text-3xl font-normal tracking-wide drop-shadow-sm">Pisces</span>
               </h2>
               <p className="text-[11px] text-slate-500 font-bold leading-relaxed pr-2">
                 Step into style! Log in to track orders, save your favorite kicks, and unlock exclusive rewards.
@@ -474,10 +474,10 @@ export default function ProfilePage() {
   const mockUser = user;
 
   const menuOptions = [
-    { id: 'wallet', label: "My Wallet", desc: "View your current Aramish coin balance", icon: Coins, color: "bg-indigo-100/60 text-[#02006c]", path: "/wallet" },
+    { id: 'wallet', label: "My Wallet", desc: "View your current Pisces coin balance", icon: Coins, color: "bg-indigo-100/60 text-[#02006c]", path: "/wallet" },
     { label: "Account Information", desc: "Manage your email, phone, and profile settings", icon: User, color: "bg-gold/10 text-[#0B132B]", path: "/account" },
     { label: "Saved Addresses", desc: "Manage your delivery addresses", icon: MapPin, color: "bg-rose-100/60 text-rose-500", path: "/saved-addresses" },
-    { label: "Refer & Earn", desc: "Invite friends and earn Aramish Coins", icon: Gift, color: "bg-emerald-100/60 text-emerald-600", path: "/refer" }
+    { label: "Refer & Earn", desc: "Invite friends and earn Pisces Coins", icon: Gift, color: "bg-emerald-100/60 text-emerald-600", path: "/refer" }
   ];
 
   // Options configuration pools

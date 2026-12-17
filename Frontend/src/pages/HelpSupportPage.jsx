@@ -30,8 +30,8 @@ export default function HelpSupportPage() {
       answer: "We offer a 30-day hassle-free return policy. If you're not satisfied with your purchase, you can return it within 30 days of delivery for a full refund."
     },
     {
-      question: "How do I use Aramish Coins?",
-      answer: "Aramish Coins can be applied at checkout. 100 Aramish Coins equals $1. You can select the option to 'Use Aramish Coins' during the payment process."
+      question: "How do I use Pisces Coins?",
+      answer: "Pisces Coins can be applied at checkout. 100 Pisces Coins equals $1. You can select the option to 'Use Pisces Coins' during the payment process."
     },
     {
       question: "Can I change my shipping address?",

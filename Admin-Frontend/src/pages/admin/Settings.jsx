@@ -588,7 +588,7 @@ const Settings = () => {
                         </div>
                         <div className="space-y-2">
                           <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block">Trade Name (optional)</label>
-                          <input type="text" value={businessTradeName} onChange={e => setBusinessTradeName(e.target.value)} placeholder="e.g. Aramish Shoes" className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 px-6 text-sm font-semibold focus:ring-4 focus:ring-blue-50 transition-all outline-none" />
+                          <input type="text" value={businessTradeName} onChange={e => setBusinessTradeName(e.target.value)} placeholder="e.g. Pisces Shoes" className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 px-6 text-sm font-semibold focus:ring-4 focus:ring-blue-50 transition-all outline-none" />
                         </div>
                         <div className="space-y-2 md:col-span-2">
                           <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block">Registered Address</label>

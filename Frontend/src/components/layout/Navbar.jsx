@@ -370,11 +370,11 @@ export default function Navbar() {
             <div className="flex items-center gap-2 cursor-pointer animate-fade-in" onClick={() => navigate('/')}>
               {/* Logo image */}
               <img
-                src="/aramish-logo.png"
-                alt="Aramish Logo"
+                src="/pisces-logo.png"
+                alt="Pisces Logo"
                 className="h-16 object-contain hover:scale-105 transition-transform duration-300"
                 onError={(e) => {
-                  e.target.alt = "Aramish";
+                  e.target.alt = "Pisces";
                 }}
               />
             </div>
@@ -473,11 +473,11 @@ export default function Navbar() {
           <div className="flex items-center gap-4 flex-shrink-0">
             <div className="flex items-center gap-2 cursor-pointer transition-transform duration-300 hover:scale-102" onClick={() => navigate('/')}>
               <img
-                src="/aramish-logo.png"
-                alt="Aramish Logo"
+                src="/pisces-logo.png"
+                alt="Pisces Logo"
                 className="h-16 object-contain hover:scale-105 transition-transform duration-300"
                 onError={(e) => {
-                  e.target.alt = "Aramish";
+                  e.target.alt = "Pisces";
                 }}
               />
             </div>

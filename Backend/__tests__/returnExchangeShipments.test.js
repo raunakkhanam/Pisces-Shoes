@@ -27,7 +27,7 @@ const { retryExchangeShipment, updateExchangeAddress, handleExchangeWebhook } = 
 jest.setTimeout(120000);
 
 const WAREHOUSE_ENV = {
-  RETURN_SHIPPING_NAME: 'Aramish Shoes',
+  RETURN_SHIPPING_NAME: 'Pisces Shoes',
   RETURN_SHIPPING_ADDRESS: 'Khoja Haveli, 1/85, MG Rd',
   RETURN_SHIPPING_CITY: 'Agra',
   RETURN_SHIPPING_STATE: 'Uttar Pradesh',

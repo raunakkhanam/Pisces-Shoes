@@ -12,7 +12,7 @@ process.env.SMS_INDIA_HUB_API_KEY = '';
 process.env.SMS_API_KEY = '';
 process.env.ENV = 'test';
 Object.assign(process.env, {
-  RETURN_SHIPPING_NAME: 'Aramish Shoes', RETURN_SHIPPING_ADDRESS: 'Khoja Haveli, MG Rd', RETURN_SHIPPING_CITY: 'Agra',
+  RETURN_SHIPPING_NAME: 'Pisces Shoes', RETURN_SHIPPING_ADDRESS: 'Khoja Haveli, MG Rd', RETURN_SHIPPING_CITY: 'Agra',
   RETURN_SHIPPING_STATE: 'Uttar Pradesh', RETURN_SHIPPING_PHONE: '8650209559', SHIPROCKET_PICKUP_PINCODE: '282010'
 });
 

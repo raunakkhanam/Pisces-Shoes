@@ -49,8 +49,8 @@ jest.setTimeout(120000);
 const SELLER_GSTIN = '23ABCDE1234F1Z8'; // Madhya Pradesh
 const BUYER_GSTIN = '27AAPFU0939F1ZV'; // Maharashtra
 const SELLER = {
-  businessLegalName: 'Aramish Footwear Private Limited',
-  businessTradeName: 'Aramish Shoes',
+  businessLegalName: 'Pisces Footwear Private Limited',
+  businessTradeName: 'Pisces Shoes',
   businessAddress: '12 Industrial Area, Indore',
   businessState: 'Madhya Pradesh',
   businessStateCode: '23',

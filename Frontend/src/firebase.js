@@ -1,4 +1,5 @@
 import { initializeApp } from "firebase/app";
+import { getAnalytics, isSupported as isAnalyticsSupported } from "firebase/analytics";
 import { getMessaging, getToken, onMessage } from "firebase/messaging";
 
 const firebaseConfig = {
@@ -7,7 +8,8 @@ const firebaseConfig = {
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 const hasFirebaseConfig = !!firebaseConfig.projectId && !!firebaseConfig.apiKey;
@@ -15,6 +17,14 @@ const hasFirebaseConfig = !!firebaseConfig.projectId && !!firebaseConfig.apiKey;
 // Initialize Firebase safely
 const app = hasFirebaseConfig ? initializeApp(firebaseConfig) : null;
 export const messaging = app ? getMessaging(app) : null;
+export let analytics = null;
+if (app && firebaseConfig.measurementId) {
+  isAnalyticsSupported()
+    .then((supported) => {
+      if (supported) analytics = getAnalytics(app);
+    })
+    .catch(() => {});
+}
 
 export const requestFcmToken = async () => {
   if (!messaging) {
@@ -28,9 +38,8 @@ export const requestFcmToken = async () => {
     }
     const permission = await Notification.requestPermission();
     if (permission === 'granted') {
-      const token = await getToken(messaging, {
-        vapidKey: import.meta.env.VITE_FIREBASE_VAPID_KEY
-      });
+      const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY;
+      const token = await getToken(messaging, vapidKey ? { vapidKey } : undefined);
       return token;
     } else {
       console.log('Permission not granted for notifications');

@@ -75,9 +75,9 @@ export default function ReferralLandingPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[75vh] px-4 text-center font-sans animate-fade-in">
-      <img src="/icons/icon-192.png" alt="Aramish" className="w-24 h-24 rounded-2xl shadow-md mb-6" />
+      <img src="/icons/icon-192.png" alt="Pisces" className="w-24 h-24 rounded-2xl shadow-md mb-6" />
 
-      <h1 className="text-2xl font-black text-[#02006c] mb-2 nunito-heading">You're invited to Aramish!</h1>
+      <h1 className="text-2xl font-black text-[#02006c] mb-2 nunito-heading">You're invited to Pisces!</h1>
       <p className="text-sm text-slate-500 max-w-sm mb-6 font-semibold">
         {platform === 'android' || platform === 'ios'
           ? `Opening the ${platform === 'ios' ? 'App Store' : 'Play Store'}… Install the app and your referral code will be applied at signup.`

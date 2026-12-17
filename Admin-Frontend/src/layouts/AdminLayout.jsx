@@ -294,7 +294,7 @@ const AdminLayout = () => {
           {isSidebarOpen ? (
             <Link to="/admin/dashboard" className="flex items-center gap-3 group w-full justify-center">
               <img 
-                src="/aramish-logo.png" 
+                src="/pisces-logo.png" 
                 alt="Logo" 
                 className="h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
               />
@@ -302,7 +302,7 @@ const AdminLayout = () => {
           ) : (
             <div className="w-16 h-16 flex items-center justify-center transition-all mx-auto">
               <img 
-                src="/aramish-logo.png" 
+                src="/pisces-logo.png" 
                 alt="Logo" 
                 className="h-12 w-12 object-contain" 
               />

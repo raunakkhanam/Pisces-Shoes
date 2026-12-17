@@ -29,7 +29,7 @@ export default function CrazyDealsPage() {
             discount: formatDiscount(p.discountLabel, p.mrp, p.sellingPrice, 'minus'),
             rating: p.rating || 0,
             image: (p.images && p.images[0]) ? p.images[0] : '',
-            brandName: 'Aramish',
+            brandName: 'Pisces',
             stock: p.stock || 0,
             sales: p.sales || 0
           })));

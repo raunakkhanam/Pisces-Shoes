@@ -360,7 +360,7 @@ export default function ProductDetailsPage() {
             type: (p.category || '').toLowerCase(),
             image: getImageUrl(productImages[0]),
             images: productImages.map(getImageUrl),
-            brandName: 'Aramish',
+            brandName: 'Pisces',
             flags: p.flags || {},
             stock: p.stock || 0,
             highlights: p.highlights || {},
@@ -877,7 +877,7 @@ export default function ProductDetailsPage() {
               </div>
               <div className="text-xs leading-tight">
                 <p className="font-black text-amber-900 flex items-center gap-1.5 text-xs">
-                  Earn Aramish Coins on Every Order 🪙
+                  Earn Pisces Coins on Every Order 🪙
                 </p>
                 <p className="text-amber-800/90 text-[11px] font-semibold mt-0.5">
                   Get reward coins on every order{(systemSettings?.orderRewardMaxCap ?? 0) > 0 && <>, up to {systemSettings.orderRewardMaxCap} coins per order</>}. Usable once the return window closes.
@@ -1724,7 +1724,7 @@ export default function ProductDetailsPage() {
                 {/* WhatsApp */}
                 <button 
                   onClick={() => {
-                    const text = `Check out this amazing product on Aramish: ${product?.name || ''}`;
+                    const text = `Check out this amazing product on Pisces: ${product?.name || ''}`;
                     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + ' ' + window.location.href)}`;
                     window.open(url, '_blank');
                     setIsShareModalOpen(false);
@@ -1755,7 +1755,7 @@ export default function ProductDetailsPage() {
                 {/* Twitter / X */}
                 <button 
                   onClick={() => {
-                    const text = `Check out this amazing product on Aramish: ${product?.name || ''}`;
+                    const text = `Check out this amazing product on Pisces: ${product?.name || ''}`;
                     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
                     window.open(url, '_blank');
                     setIsShareModalOpen(false);
@@ -1771,8 +1771,8 @@ export default function ProductDetailsPage() {
                 {/* Email */}
                 <button 
                   onClick={() => {
-                    const subject = `Check out this product on Aramish`;
-                    const body = `Hey, check out this amazing product on Aramish: ${product?.name || ''}\n\n${window.location.href}`;
+                    const subject = `Check out this product on Pisces`;
+                    const body = `Hey, check out this amazing product on Pisces: ${product?.name || ''}\n\n${window.location.href}`;
                     const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                     window.open(url, '_self');
                     setIsShareModalOpen(false);

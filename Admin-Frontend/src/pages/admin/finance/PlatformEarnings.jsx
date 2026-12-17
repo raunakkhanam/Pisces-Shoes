@@ -148,14 +148,14 @@ const PlatformEarnings = () => {
       <td style="text-align:right">${inr(o.returnRefunds + o.fullOrderRefund + o.exchangeRefunds)}</td>
       <td style="text-align:right;font-weight:800">${signed(o.earningsBeforeProductCost)}</td></tr>`).join('');
 
-    printWindow.document.write(`<!DOCTYPE html><html><head><title>Aramish Earnings Report</title>
+    printWindow.document.write(`<!DOCTYPE html><html><head><title>Pisces Earnings Report</title>
       <style>
         body{font-family:Arial,sans-serif;color:#1e293b;padding:32px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
         h1{font-size:22px;margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:26px 0 10px;color:#475569;border-left:4px solid #2563eb;padding-left:8px}
         table{width:100%;border-collapse:collapse}th{background:#f8fafc;font-size:10px;text-transform:uppercase;text-align:left;padding:8px;border-bottom:2px solid #e2e8f0}
         td{font-size:11px;padding:6px 8px;border-bottom:1px solid #f1f5f9}.muted{color:#64748b;font-size:11px}
       </style></head><body>
-      <h1>Aramish Store Earnings Report</h1>
+      <h1>Pisces Store Earnings Report</h1>
       <p class="muted">${RANGE_LABELS[range]} · Generated on ${formatDateTime(new Date())} · ${counts.activeOrders || 0} orders (${counts.cancelledOrders || 0} cancelled excluded)</p>
       <p class="muted">Reconciliation: ${failedChecks.length === 0 ? 'all checks passed' : `${failedChecks.length} check(s) need attention — ${failedChecks.map(c => c.label).join('; ')}`}</p>
       ${section('Profit & Loss', [

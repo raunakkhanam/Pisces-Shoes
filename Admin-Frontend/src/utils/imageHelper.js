@@ -60,7 +60,7 @@ export const getImageUrl = (imagePath) => {
     path.startsWith('/assets/') ||
     path.startsWith('src/') ||
     path.startsWith('assets/') ||
-    path.startsWith('/aramish-logo.png') ||
+    path.startsWith('/pisces-logo.png') ||
     path.includes('categoryForU') ||
     path.includes('Category')
   ) {

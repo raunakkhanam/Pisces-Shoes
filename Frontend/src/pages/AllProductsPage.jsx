@@ -17,7 +17,7 @@ const normaliseProduct = (p) => ({
   rating: p.rating || 0,
   type: (p.category || '').toLowerCase(),
   image: p.images && p.images[0] ? p.images[0] : '',
-  brandName: 'Aramish',
+  brandName: 'Pisces',
   flags: p.flags || {},
   stock: p.stock || 0,
   sales: p.sales || 0,

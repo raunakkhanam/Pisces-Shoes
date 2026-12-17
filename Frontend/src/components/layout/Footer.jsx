@@ -13,10 +13,10 @@ export default function Footer() {
               <div className="w-8 h-8 bg-[#0B132B] rounded-full flex items-center justify-center text-white">
                 <Gift className="w-4 h-4" />
               </div>
-              <span className="text-white font-extrabold text-lg tracking-tight">Aramish <span className="text-[#0B132B]">World</span></span>
+              <span className="text-white font-extrabold text-lg tracking-tight">Pisces <span className="text-[#0B132B]">Shoes</span></span>
             </div>
             <p className="text-xs leading-relaxed max-w-sm">
-              Aramish is your premium online footwear destination, offering beautifully curated men's, women's, and kids' shoes, top brands, and trendy new launches that elevate your style.
+              Pisces is your premium online footwear destination, offering beautifully curated men's, women's, and kids' shoes, top brands, and trendy new launches that elevate your style.
             </p>
           </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
             <div className="space-y-3">
               <h4 className="text-white font-bold uppercase tracking-wider text-[10px]">Company</h4>
               <ul className="space-y-2 text-slate-400 font-medium">
-                <li><a href="/" className="hover:text-[#0B132B] transition-colors">About Aramish</a></li>
+                <li><a href="/" className="hover:text-[#0B132B] transition-colors">About Pisces</a></li>
                 <li><Link to="/privacy" className="hover:text-[#0B132B] transition-colors">Privacy Policy</Link></li>
                 <li><Link to="/terms" className="hover:text-[#0B132B] transition-colors">Terms of Service</Link></li>
                 <li><Link to="/return-exchange-policy" className="hover:text-[#0B132B] transition-colors">Return & Exchange Policy</Link></li>
@@ -57,7 +57,7 @@ export default function Footer() {
 
         {/* Bottom copyright */}
         <div className="border-t border-slate-800/80 pt-6 text-center text-[10px] space-y-1.5 text-slate-500">
-          <p>© {new Date().getFullYear()} Aramish Private Limited. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Pisces Private Limited. All rights reserved.</p>
           <p className="flex items-center justify-center gap-1 font-medium">
             Made with <Heart className="w-3 h-3 text-rose-500 fill-current animate-pulse" /> for special moments.
           </p>
