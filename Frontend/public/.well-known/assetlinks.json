@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aramishshoes.app",
+      "sha256_cert_fingerprints": [
+        "98:BC:C9:8B:7C:33:07:16:E8:3A:31:37:A1:AB:24:2C:79:DF:F1:A2:51:C8:79:D6:98:04:48:E8:20:8E:81:6B"
+      ]
+    }
+  }
+]
