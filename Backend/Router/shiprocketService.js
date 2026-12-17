@@ -1,4 +1,5 @@
 const axios = require('axios');
+const { isShiprocketConfigured, fallbackServiceability } = require('../utils/shippingFallback');
 
 const SHIPROCKET_API_BASE = process.env.SHIPROCKET_API_BASE || 'https://apiv2.shiprocket.in';
 let shiprocketToken = null;
@@ -86,6 +87,11 @@ const createShiprocketOrder = async (orderData) => {
 // `options` (all optional, per Shiprocket's serviceability API): length/breadth/height (cm),
 // declaredValue (Rs) and isReturn (reverse pickup couriers, is_return=1).
 const checkServiceability = async (pickupPincode, deliveryPincode, weight, cod = 0, options = {}) => {
+    // No Shiprocket account configured: quote from the server-side distance estimate instead of
+    // failing checkout. The order is then fulfilled manually (see utils/shippingFallback.js).
+    if (!isShiprocketConfigured()) {
+        return fallbackServiceability(pickupPincode, deliveryPincode, weight, cod);
+    }
     try {
         const extra = {};
         if (options.length) extra.length = options.length;

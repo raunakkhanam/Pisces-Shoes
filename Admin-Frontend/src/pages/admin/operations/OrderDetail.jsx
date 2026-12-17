@@ -887,13 +887,49 @@ const OrderDetail = () => {
                 </div>
             </div>
 
-            {/* Logistics Actions (Shiprocket) */}
+            {/* Manual fulfilment: no Shiprocket account configured when this order was placed. */}
+            {order.fulfillmentMode === 'manual' ? (
+            <div className="bg-white p-6 rounded-3xl border border-amber-200 shadow-sm space-y-4">
+              <div className="flex items-center gap-3">
+                 <Truck size={18} className="text-amber-500" />
+                 <h3 className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Manual Fulfilment</h3>
+              </div>
+              <div className="bg-amber-50 border border-amber-100 p-4 rounded-2xl space-y-2">
+                <p className="text-xs font-bold text-amber-900">This order was not sent to Shiprocket.</p>
+                <p className="text-[11px] font-semibold text-amber-700 leading-relaxed">
+                  Shiprocket was not configured at checkout, so the delivery date was estimated from the
+                  destination pincode. Ship it yourself and move it through the statuses using the
+                  <span className="font-black"> Order Status </span> control above — the customer sees the
+                  same timeline and delivery estimate, with no tracking number or courier shown.
+                </p>
+                <p className="text-[11px] font-semibold text-amber-700">
+                  Estimated delivery given to customer: <span className="font-black">{order.etd || 'N/A'}</span>
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {!['Delivered', 'Cancelled'].includes(order.status) && (
+                  <button
+                    onClick={handleCancelOrder}
+                    className="px-4 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-bold hover:bg-red-100 transition-colors shadow-sm"
+                  >
+                    ✕ Cancel Order
+                  </button>
+                )}
+                <button
+                  onClick={handleDeleteOrder}
+                  className="px-4 py-2 bg-rose-50 text-rose-600 border border-rose-100 rounded-xl text-xs font-bold hover:bg-rose-100 transition-colors shadow-sm active:scale-95"
+                >
+                  🗑️ Delete Order
+                </button>
+              </div>
+            </div>
+            ) : (
             <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
                  <Truck size={18} className="text-blue-500" />
                  <h3 className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Shiprocket Logistics Integration</h3>
               </div>
-              
+
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-bold text-slate-700 bg-slate-50 p-4 rounded-2xl">
                 <div>
                   <span className="text-slate-400 uppercase text-[9px]">SR Order ID</span> 
@@ -1004,7 +1040,7 @@ const OrderDetail = () => {
                 )}
 
                 {/* Delete Order - Always available */}
-                <button 
+                <button
                   onClick={handleDeleteOrder}
                   className="px-4 py-2 bg-rose-50 text-rose-600 border border-rose-100 rounded-xl text-xs font-bold hover:bg-rose-100 transition-colors shadow-sm active:scale-95"
                 >
@@ -1012,6 +1048,7 @@ const OrderDetail = () => {
                 </button>
               </div>
             </div>
+            )}
          </div>
 
          {/* Right Side: Customer & Timeline */}

@@ -152,6 +152,15 @@ const orderSchema = new mongoose.Schema({
     type: String,
     default: null
   },
+  // 'shiprocket': booked with Shiprocket, which drives AWB/courier/status.
+  // 'manual': quoted from the server-side distance estimate because Shiprocket is not configured.
+  // These never reach Shiprocket — no AWB, no courier — and the admin sets the status by hand.
+  // The customer is shown the same timeline either way (see toCustomerOrder in orderController).
+  fulfillmentMode: {
+    type: String,
+    enum: ['shiprocket', 'manual'],
+    default: 'shiprocket'
+  },
   shiprocketOrderId: {
     type: String,
     default: null

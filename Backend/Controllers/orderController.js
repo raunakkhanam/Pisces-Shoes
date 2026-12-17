@@ -11,6 +11,7 @@ const walletService = require('../utils/walletService');
 const refundPayout = require('../utils/refundPayout');
 const { isRazorpayConfigured, verifyAndCapturePayment, refundPayment } = require('../utils/razorpayService');
 const { loadShippingDetails, buildShiprocketOrderPayload, cheapestCourier, shiprocketCostsFor } = require('../utils/shiprocketPayload');
+const { isFallbackQuote } = require('../utils/shippingFallback');
 const { checkoutBillingDetails, applyItemTaxSnapshot, orderDeliveryAddress, issueInvoiceSafely, isDeliveredForInvoice } = require('../utils/invoiceService');
 
 // Resolves the price the customer actually pays for a line (admin selling price, or the
@@ -41,6 +42,23 @@ const toCustomerOrder = (order) => {
   // can download it yet (only after delivery).
   o.invoice = o.invoice && o.invoice.number ? { number: o.invoice.number, date: o.invoice.date } : null;
   o.invoiceAvailable = isDeliveredForInvoice(o.status) && (!!o.invoice || !!o.taxDataCapturedAt);
+  // Raw courier API payloads are internal: never useful to the app, and they would expose how the
+  // order is being fulfilled.
+  delete o.shiprocketResponses;
+  // Manually fulfilled orders have no carrier behind them. Strip the shipment fields so the app
+  // shows the plain status timeline (Pending -> Shipped -> Delivered) and the delivery estimate,
+  // with no courier panel and no tracking number. TrackOrderPage already renders that block only
+  // when awbCode is present, so removing it hides the section rather than emptying it.
+  if (o.fulfillmentMode === 'manual') {
+    delete o.awbCode;
+    delete o.courierName;
+    delete o.courierId;
+    delete o.courierSelection;
+    delete o.awbHistory;
+    delete o.shiprocketOrderId;
+    delete o.shipmentId;
+  }
+  delete o.fulfillmentMode;
   return o;
 };
 
@@ -373,7 +391,8 @@ const createOrderAttempt = async (req, res) => {
       prepaidDiscount,
       shippingCost: shiprocketCosts.shippingCost,
       shiprocketCodFee: shiprocketCosts.shiprocketCodFee,
-      etd: etd || ''
+      etd: etd || '',
+      fulfillmentMode: isFallbackQuote(serviceResponse) ? 'manual' : 'shiprocket'
     };
     if (paymentId) {
       orderData.paymentId = paymentId;
@@ -391,33 +410,43 @@ const createOrderAttempt = async (req, res) => {
     }
     session.endSession();
 
-    // Send order to Shiprocket (outside database transaction to avoid locking write rows during network call)
-    try {
-      const user = await User.findById(req.user._id);
-      const shipping = await loadShippingDetails(order.items);
-      // Built from the saved order: COD amount = order.total (after coins / Refund Wallet).
-      const shiprocketOrderData = buildShiprocketOrderPayload(order, user, { ...shipping, weight: totalOrderWeight });
+    // Keep the quote the customer was charged from, and the delivery estimate they were shown.
+    // Recorded before any Shiprocket call so a booking failure can never lose the ETD — the
+    // customer is promised a delivery date at checkout either way. The delivery charge itself is
+    // not touched here: it is already part of the order total the customer agreed to.
+    order.shiprocketResponses.push({ type: 'SERVICEABILITY', data: serviceResponse });
+    if (bestCourier.courier.etd) {
+      order.etd = bestCourier.courier.etd;
+    }
 
-      const srResponse = await shiprocketService.createShiprocketOrder(shiprocketOrderData);
+    // Send order to Shiprocket (outside database transaction to avoid locking write rows during
+    // network call). Skipped entirely for manually fulfilled orders — there is no account to
+    // book against, and the admin moves these through the statuses by hand.
+    if (order.fulfillmentMode !== 'manual') {
+      try {
+        const user = await User.findById(req.user._id);
+        const shipping = await loadShippingDetails(order.items);
+        // Built from the saved order: COD amount = order.total (after coins / Refund Wallet).
+        const shiprocketOrderData = buildShiprocketOrderPayload(order, user, { ...shipping, weight: totalOrderWeight });
 
-      if (srResponse) {
-        order.shiprocketResponses.push({ type: 'CREATE_ORDER', data: srResponse });
-        if (srResponse.order_id) {
-          order.shiprocketOrderId = srResponse.order_id;
-          order.shipmentId = srResponse.shipment_id;
+        const srResponse = await shiprocketService.createShiprocketOrder(shiprocketOrderData);
+
+        if (srResponse) {
+          order.shiprocketResponses.push({ type: 'CREATE_ORDER', data: srResponse });
+          if (srResponse.order_id) {
+            order.shiprocketOrderId = srResponse.order_id;
+            order.shipmentId = srResponse.shipment_id;
+          }
         }
+      } catch (srError) {
+        console.error('Shiprocket order creation failed, will need manual sync:', srError.message);
       }
+    }
 
-      // Keep the quote the customer was charged from. The delivery charge itself is not
-      // touched here — it is already part of the order total the customer agreed to.
-      order.shiprocketResponses.push({ type: 'SERVICEABILITY', data: serviceResponse });
-      if (bestCourier.courier.etd) {
-        order.etd = bestCourier.courier.etd;
-      }
-
+    try {
       await order.save();
-    } catch (srError) {
-      console.error('Shiprocket order creation failed, will need manual sync:', srError.message);
+    } catch (saveErr) {
+      console.error('Failed to save shipping details on order:', saveErr.message);
     }
 
     // Clear user cart
