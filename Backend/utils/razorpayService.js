@@ -4,6 +4,11 @@ const RAZORPAY_API = 'https://api.razorpay.com/v1';
 
 const getAuth = () => ({ username: process.env.RAZORPAY_KEY_ID, password: process.env.RAZORPAY_KEY_SECRET });
 
+// These calls run inside the checkout's MongoDB transaction, so a hung one holds write locks and
+// a pooled connection until it is answered. axios has no timeout by default: always pass one.
+const RZP_TIMEOUT = Number(process.env.RAZORPAY_TIMEOUT_MS) || 20000;
+const cfg = (auth) => ({ auth: auth || getAuth(), timeout: RZP_TIMEOUT });
+
 const isRazorpayConfigured = () => Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
 
 /**
@@ -15,7 +20,7 @@ const isRazorpayConfigured = () => Boolean(process.env.RAZORPAY_KEY_ID && proces
  */
 const verifyAndCapturePayment = async (paymentId, expectedAmount) => {
   const auth = getAuth();
-  const { data: payment } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, { auth });
+  const { data: payment } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, cfg(auth));
 
   if (!payment || (payment.status !== 'captured' && payment.status !== 'authorized')) {
     throw new Error('Razorpay payment is not captured or authorized.');
@@ -30,10 +35,10 @@ const verifyAndCapturePayment = async (paymentId, expectedAmount) => {
 
   if (payment.status === 'authorized') {
     try {
-      await axios.post(`${RAZORPAY_API}/payments/${paymentId}/capture`, { amount: payment.amount, currency: 'INR' }, { auth });
+      await axios.post(`${RAZORPAY_API}/payments/${paymentId}/capture`, { amount: payment.amount, currency: 'INR' }, cfg(auth));
     } catch (captureErr) {
       // The account's auto-capture may have captured it in the meantime.
-      const { data: latest } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, { auth });
+      const { data: latest } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, cfg(auth));
       if (latest.status !== 'captured') throw captureErr;
     }
   }
@@ -41,7 +46,7 @@ const verifyAndCapturePayment = async (paymentId, expectedAmount) => {
 };
 
 const getPayment = async (paymentId) => {
-  const { data } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, { auth: getAuth() });
+  const { data } = await axios.get(`${RAZORPAY_API}/payments/${paymentId}`, cfg());
   return data;
 };
 
@@ -54,7 +59,7 @@ const refundPayment = async (paymentId, notes = {}) => {
   const refundable = payment.amount - (payment.amount_refunded || 0);
   if (payment.status !== 'captured' || refundable <= 0) return 0;
 
-  await axios.post(`${RAZORPAY_API}/payments/${paymentId}/refund`, { amount: refundable, notes }, { auth: getAuth() });
+  await axios.post(`${RAZORPAY_API}/payments/${paymentId}/refund`, { amount: refundable, notes }, cfg());
   return refundable / 100;
 };
 

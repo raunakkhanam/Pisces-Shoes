@@ -61,6 +61,8 @@ const handleOrderCancellationStockAndCoupon = async (order) => {
  */
 const refundOnlinePayment = async ({ order, amountRupees, allowStoreCredit, preferWallet = false, storeCredit }) => {
   const axios = require('axios');
+  // axios has no default timeout; a stalled refund call would hold this request open forever.
+  const RZP_TIMEOUT_MS = Number(process.env.RAZORPAY_TIMEOUT_MS) || 20000;
   const rzpKeyId = process.env.RAZORPAY_KEY_ID;
   const rzpKeySecret = process.env.RAZORPAY_KEY_SECRET;
 
@@ -70,7 +72,8 @@ const refundOnlinePayment = async ({ order, amountRupees, allowStoreCredit, pref
     try {
       const rzpAuth = Buffer.from(`${rzpKeyId}:${rzpKeySecret}`).toString('base64');
       const existingRefunds = await axios.get(`https://api.razorpay.com/v1/payments/${order.paymentId}/refunds`, {
-        headers: { 'Authorization': `Basic ${rzpAuth}` }
+        headers: { 'Authorization': `Basic ${rzpAuth}` },
+        timeout: RZP_TIMEOUT_MS
       });
       const alreadyRefunded = existingRefunds.data && Array.isArray(existingRefunds.data.items) && existingRefunds.data.items.length > 0;
 
@@ -80,7 +83,8 @@ const refundOnlinePayment = async ({ order, amountRupees, allowStoreCredit, pref
         await axios.post(`https://api.razorpay.com/v1/payments/${order.paymentId}/refund`, {
           amount: Math.round(amountRupees * 100) // paise
         }, {
-          headers: { 'Authorization': `Basic ${rzpAuth}`, 'Content-Type': 'application/json' }
+          headers: { 'Authorization': `Basic ${rzpAuth}`, 'Content-Type': 'application/json' },
+          timeout: RZP_TIMEOUT_MS
         });
         console.log(`Razorpay refund processed successfully for payment: ${order.paymentId}`);
       }

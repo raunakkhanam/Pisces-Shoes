@@ -3,6 +3,13 @@ dns.setDefaultResultOrder('ipv4first');
 const dotenv = require('dotenv');
 dotenv.config();
 
+// Axios has NO timeout by default: a request to Razorpay or Shiprocket that is accepted but
+// never answered waits forever, holding its pooled DB connection (and, in checkout, an open
+// transaction with its write locks). One stalled upstream call then freezes the whole server.
+// axios is a singleton module, so this default covers every call site in the app.
+const axios = require('axios');
+axios.defaults.timeout = Number(process.env.HTTP_TIMEOUT_MS) || 20000;
+
 const app = require('./app');
 const connectDB = require('./Config/db');
 const Admin = require('./Models/Admin');
@@ -73,6 +80,13 @@ connectDB().then(async () => {
   }
 
   const server = http.createServer(app);
+
+  // Last-resort ceiling: a request that is somehow still stuck after this is cut loose rather
+  // than held open forever. Keep it above the 20s upstream timeouts so a slow-but-working
+  // Razorpay or Shiprocket call is never killed mid-payment. 0 disables Node's default.
+  server.requestTimeout = Number(process.env.REQUEST_TIMEOUT_MS) || 60000;
+  server.headersTimeout = server.requestTimeout + 5000;
+  // Socket.IO holds long-lived connections; they must not be subject to the request ceiling.
   const io = socketIo(server, {
     cors: {
       origin: app.ALLOWED_ORIGINS || '*',

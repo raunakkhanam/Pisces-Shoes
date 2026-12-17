@@ -1,6 +1,11 @@
 const axios = require('axios');
 const { isShiprocketConfigured, fallbackServiceability } = require('../utils/shippingFallback');
 
+// Serviceability is checked inside the checkout's MongoDB transaction, so a Shiprocket call that
+// never returns holds write locks and a pooled connection indefinitely. axios has no timeout by
+// default, so every call below passes this one.
+const SR_TIMEOUT = Number(process.env.SHIPROCKET_TIMEOUT_MS) || 20000;
+
 const SHIPROCKET_API_BASE = process.env.SHIPROCKET_API_BASE || 'https://apiv2.shiprocket.in';
 let shiprocketToken = null;
 let tokenExpiry = null;
@@ -30,7 +35,7 @@ const getShiprocketToken = async () => {
         const response = await axios.post(`${SHIPROCKET_API_BASE}/v1/external/auth/login`, {
             email,
             password
-        });
+        }, { timeout: SR_TIMEOUT });
 
         if (response.data && response.data.token) {
             shiprocketToken = response.data.token;
@@ -75,7 +80,7 @@ const withToken = async (send) => {
 const createShiprocketOrder = async (orderData) => {
     try {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/orders/create/adhoc`, orderData, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -107,7 +112,7 @@ const checkServiceability = async (pickupPincode, deliveryPincode, weight, cod =
                     cod: cod,
                     ...extra
                 },
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -132,7 +137,7 @@ const assignAWB = async (shipmentId, courierId = null, { isReturn = false } = {}
         }
 
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/courier/assign/awb`, payload, {
-            headers: { Authorization: `Bearer ${token}` }
+            headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
         }));
         return response.data;
     } catch (error) {
@@ -146,7 +151,7 @@ const requestPickup = async (shipmentId) => {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/courier/generate/pickup`, {
                 shipment_id: [shipmentId]
             }, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -160,7 +165,7 @@ const generateLabel = async (shipmentId) => {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/courier/generate/label`, {
                 shipment_id: [shipmentId]
             }, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -174,7 +179,7 @@ const generateLabel = async (shipmentId) => {
 const getOrderDetails = async (srOrderId) => {
     try {
         const response = await withToken((token) => axios.get(`${SHIPROCKET_API_BASE}/v1/external/orders/show/${srOrderId}`, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data && response.data.data;
     } catch (error) {
@@ -186,7 +191,7 @@ const getOrderDetails = async (srOrderId) => {
 const trackAWB = async (awbCode) => {
     try {
         const response = await withToken((token) => axios.get(`${SHIPROCKET_API_BASE}/v1/external/courier/track/awb/${awbCode}`, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -256,7 +261,7 @@ const parseCityState = (address) => {
 const createShiprocketReturnOrder = async (returnData) => {
     try {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/orders/create/return`, returnData, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -268,7 +273,7 @@ const createShiprocketReturnOrder = async (returnData) => {
 const createExchangeForwardOrder = async (orderData) => {
     try {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/orders/create/adhoc`, orderData, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {
@@ -282,7 +287,7 @@ const cancelShiprocketOrder = async (shiprocketOrderId) => {
         const response = await withToken((token) => axios.post(`${SHIPROCKET_API_BASE}/v1/external/orders/cancel`, {
                 ids: [shiprocketOrderId]
             }, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` }, timeout: SR_TIMEOUT
             }));
         return response.data;
     } catch (error) {

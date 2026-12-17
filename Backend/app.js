@@ -226,11 +226,19 @@ app.use('/exchanges', require('./Router/exchangeRoutes'));
 app.get('/health', async (req, res) => {
   try {
     if (mongoose.connection.readyState === 1) {
-      await mongoose.connection.db.admin().ping();
+      // A ping that waits for a free connection hangs exactly when the pool is exhausted —
+      // the one time this endpoint most needs to answer. Race it so an exhausted pool is
+      // reported instead of silently timing out the monitor.
+      await Promise.race([
+        mongoose.connection.db.admin().ping(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('DB ping timed out: connection pool may be exhausted')), 5000))
+      ]);
+      const pool = mongoose.connection.client?.topology?.s?.servers;
       return res.json({
         status: 'ok',
         db: 'connected',
         uptime: process.uptime(),
+        connections: pool ? [...pool.values()].reduce((n, s) => n + (s.s?.pool?.currentSize || 0), 0) : undefined,
         timestamp: new Date().toISOString()
       });
     }

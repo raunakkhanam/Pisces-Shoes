@@ -408,7 +408,7 @@ const createOrderAttempt = async (req, res) => {
       await session.commitTransaction();
       transactionActive = false;
     }
-    session.endSession();
+    // The session is closed by the `finally` at the end of this function, on every path.
 
     // Keep the quote the customer was charged from, and the delivery estimate they were shown.
     // Recorded before any Shiprocket call so a booking failure can never lose the ETD — the
@@ -479,7 +479,8 @@ const createOrderAttempt = async (req, res) => {
 
     if (transactionActive) {
       await session.abortTransaction();
-      session.endSession();
+      // The `finally` below ends the session: it is the single owner, so every exit path
+      // (including the early validation returns) gives its pooled connection back.
     } else {
       // Fallback manual rollback for standalone Mongo DBs
       for (const rolledBack of decrementedProducts) {
@@ -539,6 +540,17 @@ const createOrderAttempt = async (req, res) => {
       return res.status(503).json({ success: false, code: 'CHECKOUT_BUSY', message: 'Many people are ordering right now. Please try again.' });
     }
     res.status(status).json({ success: false, message: error.message });
+  } finally {
+    // Every exit from this function must give its pooled connection back. The early validation
+    // returns and the non-transactional rollback path used to leak a session each; ~20 of those
+    // (maxPoolSize) and every query in the process blocks forever, so the server stops answering
+    // without crashing. endSession() is idempotent, so the paths that already closed are fine.
+    try {
+      if (session.inTransaction()) await session.abortTransaction();
+    } catch (abortErr) {
+      console.error('Could not abort checkout transaction during cleanup:', abortErr.message);
+    }
+    session.endSession();
   }
 };
 

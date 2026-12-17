@@ -778,7 +778,7 @@ exports.webhookReceiver = async (req, res) => {
                             smsUrl += `&dlttemplateid=${smsTrackingTemplateId}`;
                         }
 
-                        axios.get(smsUrl).then(response => {
+                        axios.get(smsUrl, { timeout: Number(process.env.SMS_INDIA_HUB_TIMEOUT_MS) || 10000 }).then(response => {
                             console.log('SMS sent for webhook update:', response.data);
                         }).catch(err => {
                             console.error('SMS send failed:', err.message);
