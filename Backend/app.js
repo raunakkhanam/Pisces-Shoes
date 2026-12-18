@@ -17,16 +17,43 @@ const trustProxy = process.env.TRUST_PROXY || '1';
 app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy);
 
 // Allowed Origins for CORS
-const ALLOWED_ORIGINS = [
-  "https://www.aramishshoes.com",
-  "https://admin.aramishshoes.com",
-  "https://www.admin.aramishshoes.com",
+const BASE_ORIGINS = [
+  "https://piscesshoes.in",
+  "https://admin.piscesshoes.in",
+  // Previous brand, kept so old links and cached app builds keep working.
   "https://aramishshoes.com",
+  "https://admin.aramishshoes.com",
 ];
 
 // Add dynamic origins from environment variables if they exist
-if (process.env.FRONTEND_URL) ALLOWED_ORIGINS.push(process.env.FRONTEND_URL);
-if (process.env.ADMIN_URL) ALLOWED_ORIGINS.push(process.env.ADMIN_URL);
+if (process.env.FRONTEND_URL) BASE_ORIGINS.push(process.env.FRONTEND_URL);
+if (process.env.ADMIN_URL) BASE_ORIGINS.push(process.env.ADMIN_URL);
+if (process.env.ALLOWED_ORIGINS) BASE_ORIGINS.push(...process.env.ALLOWED_ORIGINS.split(','));
+
+// Both `example.com` and `www.example.com` serve this site, and which one a visitor lands on
+// depends on how they arrived (typed, search result, old link). A browser sends the exact host
+// it is on as `Origin`, so listing only one form makes every POST/preflight from the other form
+// fail — the site loads but logging in, the cart and checkout break for a subset of users.
+// Accept both forms of every configured origin so that can never happen again.
+const withWwwVariants = (origins) => {
+  const out = new Set();
+  for (const raw of origins) {
+    const origin = String(raw || '').trim().replace(/\/+$/, '');
+    if (!origin) continue;
+    out.add(origin);
+    try {
+      const url = new URL(origin);
+      const host = url.host;
+      const paired = host.startsWith('www.') ? host.slice(4) : `www.${host}`;
+      out.add(`${url.protocol}//${paired}`);
+    } catch {
+      // Not a parseable absolute URL (e.g. a bare host) — keep the literal value only.
+    }
+  }
+  return [...out];
+};
+
+const ALLOWED_ORIGINS = withWwwVariants(BASE_ORIGINS);
 
 // Export ALLOWED_ORIGINS for socket.io configuration
 app.ALLOWED_ORIGINS = ALLOWED_ORIGINS;

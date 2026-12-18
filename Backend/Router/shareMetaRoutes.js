@@ -4,7 +4,7 @@ const Product = require('../Models/Product');
 const CategoryChip = require('../Models/CategoryChip');
 const { getImagePath } = require('../utils/imageHelper');
 
-const SITE_URL = 'https://aramishshoes.com';
+const SITE_URL = (process.env.FRONTEND_URL || 'https://piscesshoes.in').replace(/\/$/, '');
 const FALLBACK_IMAGE = `${SITE_URL}/pisces-logo.png`;
 
 const escapeHtml = (str = '') =>
