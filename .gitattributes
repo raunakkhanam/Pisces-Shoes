@@ -1,0 +1,2 @@
+# Shell scripts must keep LF endings and stay executable on the Linux VPS.
+*.sh text eol=lf
